@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Dashboard</title>
+
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+
+    <header>
+
+        <div class="title">
+            <h2>Welcome To The Page!</h2>
+        </div>
+
+        <div class="header-right">
+
+            <select id="viewSelect">
+                <option>Daily</option>
+                <option>Weekly</option>
+                <option selected>Monthly</option>
+                <option>Yearly</option>
+            </select>
+
+            <input type="date" id="todayDate">
+
+            <button id="exportBtn"class="export-btn">
+                <i class="fa-solid fa-download"></i>
+                Export
+            </button>
+
+        </div>
+
+    </header>
+
+
+   
+
+    <section class="top-cards">
+
+       
+
+        <div class="card">
+
+            <div class="card-head">
+
+                <h4>Monthly Income</h4>
+
+                <i class="fa-solid fa-ellipsis"></i>
+
+            </div>
+
+            <h1 id="incomeAmount">0.00</h1>
+
+            <p class="green-text">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                12% vs Last Month
+
+            </p>
+
+        </div>
+
+
+        
+
+        <div class="card">
+
+            <div class="card-head">
+
+                <h4>Monthly Expenses</h4>
+
+                <i class="fa-solid fa-ellipsis"></i>
+
+            </div>
+
+            <h1 id="expenseAmount">0.00</h1>
+
+            <p class="green-text">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                9% vs Last Month
+
+            </p>
+
+        </div>
+
+
+
+        <div class="balance-card">
+
+            <div class="card-head white">
+
+                <h4>My Balance</h4>
+
+                <i class="fa-solid fa-ellipsis"></i>
+
+            </div>
+
+            <p class="small-title">
+                Remaining Balance
+            </p>
+
+            <h1 id="balanceAmount">$0.00</h1>
+
+            <div class="balance-info">
+
+                <div>
+
+                    <span>Income</span>
+
+                    <h3 id="incomeCard">$0.00</h3>
+
+                </div>
+
+                <div>
+
+                    <span>Spent</span>
+
+                    <h3 id="spentCard">$0.00</h3>
+
+                </div>
+
+            </div>
+
+            <div class="progress">
+
+                <div class="progress-bar" id="balanceProgress"></div>
+
+            </div>
+
+            <small id="balancePercent">
+                100% Balance Remaining
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <section class="middle-grid">
+
+
+
+        <div class="chart-card">
+
+            <div class="section-head">
+
+                <h3>Overview</h3>
+
+                <div>
+
+                    <select id="chartView">
+
+                        <option>Yearly</option>
+                        <option>Monthly</option>
+
+                    </select>
+
+                    <button class="filter-btn">
+
+                        <i class="fa-solid fa-filter"></i>
+
+                        Filter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <canvas id="expenseChart"></canvas>
+
+        </div>
+
+
+        <div class="expense-summary">
+
+            <div class="card-head">
+
+                <h3>All Expenses</h3>
+
+                <i class="fa-solid fa-ellipsis"></i>
+
+            </div>
+
+            <small>
+                Spending Breakdown by Category
+            </small>
+
+            <h1 id="totalExpense">$0.00</h1>
+
+
+            <div class="tabs">
+
+                <button class="tab active">
+                    Monthly
+                </button>
+
+            </div>
+
+
+            <div id="categoryList">
+
+
+            </div>
+            
+
+        </div>
+
+    </section>
+
+    <section class="transactions">
+
+        <div class="section-head">
+
+            <h3>Recent Transactions</h3>
+
+            <div>
+
+                <button id="sortBtn">
+
+                    <i class="fa-solid fa-sort"></i>
+
+                    Sort
+
+                </button>
+
+                <button id="filterBtn">
+
+                    <i class="fa-solid fa-filter"></i>
+
+                    Filter
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Date</th>
+
+                <th>Category</th>
+
+                <th>Description</th>
+
+                <th>Amount</th>
+
+                <th>Status</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="transactionTable">
+
+          
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+
+
+<button class="add-btn" id="openIncomeModal">
+    <i class="fa-solid fa-plus"></i>
+</button>
+<button class="remove-btn" id="openExpenseModal">
+    <i class="fa-solid fa-minus"></i>
+</button>
+
+
+<div class="modal" id="incomeModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Income</h2>
+
+            <button id="closeIncomeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Amount</label>
+
+            <input
+                type="number"
+                id="incomeAmountInput"
+                placeholder="Enter amount">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Category</label>
+
+            <select id="incomeCategory">
+                <option>Salary</option>
+                <option>Freelance</option>
+                <option>Business</option>
+                <option>Investment</option>
+                <option>Other</option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Date</label>
+
+            <input
+                type="date"
+                id="incomeDate">
+
+        </div>
+
+        <div class="modal-buttons">
+
+            <button class="cancel" id="cancelIncomeBtn">
+                Cancel
+            </button>
+
+            <button class="save" id="addIncome">
+                Add Income
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="modal" id="expenseModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Add Expense</h2>
+
+            <button id="closeModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Amount</label>
+
+            <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Category</label>
+
+            <select id="category">
+
+                <option>Food & Health</option>
+
+                <option>Entertainment</option>
+
+                <option>Shopping</option>
+
+                <option>Investment</option>
+
+                <option>Transport</option>
+
+                <option>Utilities</option>
+
+                <option>Other</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Description</label>
+
+            <input
+                    type="text"
+                    id="description"
+                    placeholder="Enter description">
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Date</label>
+
+            <input
+                    type="date"
+                    id="expenseDate">
+
+        </div>
+
+
+        <div class="modal-buttons">
+
+            <button class="cancel" id="cancelBtn">
+
+                Cancel
+
+            </button>
+
+            <button class="save" id="addExpense">
+
+                Add Expense
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
